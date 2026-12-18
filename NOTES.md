@@ -95,6 +95,6 @@ Cherchez une méthode avec `intdiv` ou avec `%` (le reste de la division), puis 
 
 ### Niveau 2
 
-1. 
-2. 
-3. 
+1. En PHP, `0.1 + 0.2 == 0.3` donne `false` : les nombres à virgule sont stockés en binaire et 0.1 ou 0.2 n'ont pas de représentation exacte, donc la somme vaut 0.30000000000000004. Pour de l'argent, ces petites erreurs s'accumulent et faussent les montants. Avec des entiers (Ariary) et `intdiv`, les calculs sont exacts.
+2. Avec une suppression, on perdrait par exemple le montant d'origine (et donc ce que le client avait payé) ainsi que la date d'annulation et le remboursement accordé ; on perdrait aussi la trace que la réservation a existé (client, dates). Avec le statut `annulee`, tout cela reste consultable, et la réservation est simplement ignorée pour la disponibilité (R4).
+3. Avec la date du jour en paramètre, les tests sont reproductibles : le même cas donne le même résultat quel que soit le jour où on le passe, ce qui permet de comparer avec le résultat attendu de l'énoncé. On peut aussi tester les cas limites (écart de 2, 4, 5, 7 jours) en changeant simplement la date, sans attendre ni modifier l'horloge du serveur.
