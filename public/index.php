@@ -4,11 +4,11 @@ declare(strict_types=1);
 
 require __DIR__ . '/../vendor/autoload.php';
 
+use App\Annulation;
 use App\Database;
 use App\Reservations;
 
 Flight::set('flight.views.path', __DIR__ . '/../views');
-
 
 function afficherAccueil(?string $message = null, string $type = 'succes', array $saisie = [], string $dateJour = '2026-03-02'): void
 {
@@ -53,6 +53,14 @@ Flight::route('POST /reserver', function () {
         [],
         $dateJour
     );
+});
+
+Flight::route('POST /annuler/@id', function (string $id) {
+    $donnees = Flight::request()->data->getData();
+    $dateJour = (string) ($donnees['date_jour'] ?? '2026-03-02');
+
+    $resultat = Annulation::annuler(Database::connexion(), $id, $dateJour);
+    afficherAccueil($resultat['message'], $resultat['ok'] ? 'succes' : 'erreur', [], $dateJour);
 });
 
 Flight::start();
