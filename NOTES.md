@@ -4,10 +4,10 @@
 
 | | Nom et prénom | Numéro d'étudiant | Identifiant GitHub ou GitLab |
 |---|---|---|---|
-| Étudiant A | | ETU | |
-| Étudiant B | | ETU | |
+| Étudiant A | RASAMOELISON Solotiana Andrianina| ETU004830 | andrianina2430 |
+| Étudiant B | RANDRIANALIJAONA Miora Hanitra| ETU004896 | miorandrianalijaona-arch  |
 
-Adresse du dépôt public : 
+Adresse du dépôt public : https://github.com/andrianina2430/cantine-s3--RASAMOELISON---RANDRIANALIJAONA-.git
 
 ---
 
