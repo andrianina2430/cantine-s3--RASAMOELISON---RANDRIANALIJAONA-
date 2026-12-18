@@ -16,20 +16,36 @@ final class Reservations
             ?? Disponibilite::verifierR4($pdo, $saisie['date_debut'], $saisie['date_fin'], (int) trim($saisie['couverts']));
     }
 
-    public static function enregistrer(PDO $pdo, array $saisie, string $dateJour): void
+    public static function enregistrer(PDO $pdo, array $saisie, string $dateJour): int
     {
+        $debut = Dates::lire(trim($saisie['date_debut']));
+        $fin = Dates::lire(trim($saisie['date_fin']));
+        $jour = Dates::lire(trim($dateJour));
+        $couverts = (int) trim($saisie['couverts']);
+
+        $stmt = $pdo->prepare('SELECT prix FROM menus WHERE code = :code');
+        $stmt->execute([':code' => $saisie['menu']]);
+        $prixCouvert = (int) $stmt->fetchColumn();
+
+        $nbJours = Dates::ecart($debut, $fin) + 1;
+        $ecart = Dates::ecart($jour, $debut);
+        $montant = Prix::calculer($prixCouvert, $couverts, $nbJours, $ecart);
+
         $stmt = $pdo->prepare(
             "INSERT INTO reservations
                 (client, menu, couverts, date_debut, date_fin, montant, statut, date_reservation)
-             VALUES (:client, :menu, :couverts, :debut, :fin, 0, 'confirmee', :jour)"
+             VALUES (:client, :menu, :couverts, :debut, :fin, :montant, 'confirmee', :jour)"
         );
         $stmt->execute([
             ':client' => trim($saisie['client']),
             ':menu' => $saisie['menu'],
-            ':couverts' => (int) trim($saisie['couverts']),
-            ':debut' => trim($saisie['date_debut']),
-            ':fin' => trim($saisie['date_fin']),
-            ':jour' => trim($dateJour),
+            ':couverts' => $couverts,
+            ':debut' => $debut->format('Y-m-d'),
+            ':fin' => $fin->format('Y-m-d'),
+            ':montant' => $montant,
+            ':jour' => $jour->format('Y-m-d'),
         ]);
+
+        return $montant;
     }
 }

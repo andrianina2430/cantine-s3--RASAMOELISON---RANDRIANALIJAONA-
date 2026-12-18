@@ -9,6 +9,7 @@ use App\Reservations;
 
 Flight::set('flight.views.path', __DIR__ . '/../views');
 
+
 function afficherAccueil(?string $message = null, string $type = 'succes', array $saisie = [], string $dateJour = '2026-03-02'): void
 {
     $pdo = Database::connexion();
@@ -45,8 +46,13 @@ Flight::route('POST /reserver', function () {
         return;
     }
 
-    Reservations::enregistrer($pdo, $saisie, $dateJour);
-    afficherAccueil('Réservation enregistrée.', 'succes', [], $dateJour);
+    $montant = Reservations::enregistrer($pdo, $saisie, $dateJour);
+    afficherAccueil(
+        'Réservation enregistrée. Montant à payer : ' . number_format($montant, 0, '', ' ') . ' Ar.',
+        'succes',
+        [],
+        $dateJour
+    );
 });
 
 Flight::start();
