@@ -88,9 +88,10 @@ Cherchez une méthode avec `intdiv` ou avec `%` (le reste de la division), puis 
 
 ### Niveau 1
 
-1. 
-2. 
-3. 
+1. Les contrôles du navigateur (champ « nombre », champ « date ») se contournent facilement : outils de développement, requête envoyée directement avec curl, navigateur ancien. Le serveur reçoit donc n'importe quel texte. Seul le contrôle en PHP est fiable ; celui du navigateur n'est qu'un confort pour l'utilisateur.
+2. La règle est appliquée dans `Disponibilite::verifierR4()` (fichier `src/Disponibilite.php`), dans la requête SQL de disponibilité, avec la condition `statut = 'confirmee'`. Si on l'oubliait, Mme Hanta verrait des refus « plus de places » alors que des places ont été libérées : par exemple le 2026-03-10, la réservation annulée n° 4 (50 couverts) compterait avec les 80 du Collège Andohalo, et 40 couverts seraient refusés (170 > 120) au lieu d'être acceptés (80 + 40 = 120).
+3. Avec un ordre fixe, le message affiché est toujours le même pour une même saisie, et chaque contrôle peut s'appuyer sur les précédents (R3 et R4 supposent que les dates sont valides et que les couverts sont un entier). Exemple : couverts « 0 » avec un début le 2026-03-03 viole R1 et R3 ; seul « R1 : ... » s'affiche, car R1 passe avant R3.
+
 
 ### Niveau 2
 
