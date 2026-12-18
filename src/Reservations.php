@@ -8,15 +8,10 @@ use PDO;
 
 final class Reservations
 {
-    /**
-     * Contrôle les règles dans l'ordre et retourne le premier message d'erreur, ou null.
-     * Les règles R1 à R4 seront branchées ici (tâches T2 et T3).
-     *
-     * @param array{client:string,menu:string,couverts:string,date_debut:string,date_fin:string} $saisie
-     */
     public static function valider(PDO $pdo, array $saisie, string $dateJour): ?string
     {
-        return null;
+        return ValidationSaisie::verifierR1($pdo, $saisie)
+            ?? ValidationSaisie::verifierR2($saisie['date_debut'], $saisie['date_fin']);
     }
 
     public static function enregistrer(PDO $pdo, array $saisie, string $dateJour): void
